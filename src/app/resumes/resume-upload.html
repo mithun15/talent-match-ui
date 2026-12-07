@@ -1,0 +1,73 @@
+<section class="max-w-xl" aria-labelledby="resume-upload-title">
+  <h2 id="resume-upload-title" class="mb-3 text-lg font-medium">Upload resumes</h2>
+
+  <input
+    id="resume-file-input"
+    type="file"
+    class="peer sr-only"
+    multiple
+    [accept]="accept"
+    (change)="onFileInput($event)"
+  />
+  <label
+    for="resume-file-input"
+    class="flex cursor-pointer flex-col items-center gap-1 rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-blue-500"
+    [class.border-blue-500]="dragging()"
+    [class.bg-blue-50]="dragging()"
+    [class.border-gray-300]="!dragging()"
+    (dragover)="onDragOver($event)"
+    (dragleave)="onDragLeave()"
+    (drop)="onDrop($event)"
+  >
+    <span class="font-medium">Drop resumes here or click to choose files</span>
+    <span class="text-sm text-gray-500">PDF, DOC or DOCX, up to 5 MB each</span>
+  </label>
+
+  @if (entries().length) {
+    <ul class="mt-4 divide-y divide-gray-200 rounded-lg border border-gray-200" aria-live="polite">
+      @for (entry of entries(); track entry.key) {
+        <li class="flex items-center gap-3 px-4 py-3">
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-medium">{{ entry.file.name }}</p>
+            <p class="text-xs text-gray-500">{{ formatSize(entry.file.size) }}</p>
+
+            @switch (entry.status) {
+              @case ('uploading') {
+                <div
+                  class="mt-2 h-1.5 overflow-hidden rounded bg-gray-200"
+                  role="progressbar"
+                  aria-label="Upload progress"
+                  [attr.aria-valuenow]="entry.percent"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                >
+                  <div class="h-full bg-blue-500 transition-all" [style.width.%]="entry.percent"></div>
+                </div>
+              }
+              @case ('error') {
+                <p class="mt-1 text-xs text-red-600">{{ entry.error }}</p>
+              }
+            }
+          </div>
+
+          @switch (entry.status) {
+            @case ('uploading') {
+              <span class="text-xs text-gray-500">{{ entry.percent }}%</span>
+            }
+            @case ('done') {
+              <span class="text-xs font-medium text-green-700">Uploaded</span>
+            }
+            @case ('error') {
+              <button type="button" class="text-xs font-medium text-blue-600 hover:underline" (click)="retry(entry)">
+                Retry
+              </button>
+              <button type="button" class="text-xs text-gray-500 hover:underline" (click)="remove(entry)">
+                Dismiss
+              </button>
+            }
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

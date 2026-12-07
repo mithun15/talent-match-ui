@@ -2,15 +2,25 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.4.
 
-## Development server
+## Run with the LangChain agent
 
-To start a local development server, run:
+Start the agent runtime in one terminal:
 
 ```bash
-ng serve
+cd ../talent-match-ai
+npm install
+npm run dev
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Then start the Angular app in another terminal:
+
+```bash
+npm start
+```
+
+The Angular dev server runs at `http://localhost:4200` and proxies
+`/api/copilotkit` to the agent runtime at `http://localhost:8200`. The runtime
+loads `OPENAI_API_KEY` from the agent project's `.env` file.
 
 ## Code scaffolding
 

@@ -1,0 +1,12 @@
+{
+  "/api/copilotkit": {
+    "target": "http://localhost:8200",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api/resumes": {
+    "target": "http://localhost:8300",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
