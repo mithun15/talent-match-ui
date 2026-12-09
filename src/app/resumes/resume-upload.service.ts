@@ -2,6 +2,8 @@ import { HttpClient, HttpErrorResponse, HttpEvent, HttpEventType } from '@angula
 import { Injectable, inject } from '@angular/core';
 import { Observable, filter, map } from 'rxjs';
 
+import { environment } from '../../environments/environment';
+
 /** What the resume backend (talent-match-ai/nest-backend) returns for a saved upload. */
 export interface UploadedResume {
   id: string;
@@ -52,7 +54,7 @@ export class ResumeUploadService {
     body.append('resume', file); // field name the backend's FileInterceptor reads
 
     return this.http
-      .post<UploadedResume>('/api/resumes/upload', body, {
+      .post<UploadedResume>(`${environment.apiBase}/api/resumes/upload`, body, {
         reportProgress: true,
         observe: 'events'
       })
