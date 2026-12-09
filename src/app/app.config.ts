@@ -3,6 +3,7 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter } from '@angular/router';
 import { provideCopilotKit } from '@copilotkit/angular';
 
+import { resumeSearchRenderer } from './resumes/resume-search-results';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -15,7 +16,9 @@ export const appConfig: ApplicationConfig = {
     provideCopilotKit({
       runtimeUrl: '/api/copilotkit',
       // Hide the CopilotKit Inspector (kite button) that shows in development builds.
-      enableInspector: false
+      enableInspector: false,
+      // Shows the chunks behind each answer.
+      renderToolCalls: [resumeSearchRenderer]
     })
   ]
 };
