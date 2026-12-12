@@ -1,6 +1,36 @@
 # TalentMatchUi
 
+Talent Match is the Angular front end for an AI-powered resume search. Recruiters
+upload resumes (PDF, DOC or DOCX, up to 5 MB each) and then ask an assistant in
+plain language to find the candidates who fit a role. The assistant searches the
+indexed resumes and answers with the best matches, along with the resume passages
+(chunks) that back each answer.
+
+It is built with Angular and [CopilotKit](https://www.copilotkit.ai/), and talks to
+the agent and resume services in the sibling `talent-match-ai` project.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.4.
+
+## Using the assistant
+
+1. Start the app (see [Run with the LangChain agent](#run-with-the-langchain-agent))
+   and open `http://localhost:4200`.
+2. Upload one or more resumes with the upload box on the page, and wait for them to
+   finish uploading and indexing.
+3. Open the side chat with the chat launcher button at the bottom-right of the
+   page. The **Talent Match Assistant** panel slides in from the right. Click
+   outside the panel to close it.
+4. Type a prompt and press Enter. Try this one:
+
+   > Find candidates with experience in Angular and Node.js, and tell me why each one is a good fit.
+
+   Other prompts that work well:
+
+   - `Who has worked in the hospitality industry?`
+   - `Show me candidates who know AWS and have a certification`
+
+   Each answer includes a card showing the resume chunks the assistant retrieved,
+   so you can check where a match came from.
 
 ## Run with the LangChain agent
 

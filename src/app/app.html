@@ -1,5 +1,26 @@
 <main class="min-h-screen p-8">
-  <h1 class="mb-6 text-2xl font-semibold">Talent Match</h1>
+  <h1 class="mb-2 text-2xl font-semibold">Talent Match</h1>
+  <p class="mb-6 max-w-xl text-sm text-gray-600">
+    Upload resumes, then ask the assistant to find the candidates who fit a role. It searches the
+    uploaded resumes and shows the passages behind each match.
+  </p>
+
+  <section class="mb-8 max-w-xl rounded-lg border border-blue-100 bg-blue-50 p-4" aria-labelledby="how-to-title">
+    <h2 id="how-to-title" class="mb-2 text-lg font-medium">How to use</h2>
+    <ol class="list-decimal space-y-1 pl-5 text-sm text-gray-700">
+      <li>Upload one or more resumes below.</li>
+      <li>
+        Open the side chat with the chat button at the bottom-right of the page. The
+        <strong>Talent Match Assistant</strong> panel slides in from the right.
+      </li>
+      <li>Type a prompt and press Enter. Click outside the panel to close it.</li>
+    </ol>
+    <p class="mt-3 text-sm font-medium">Sample prompt</p>
+    <blockquote class="mt-1 rounded border-l-4 border-blue-300 bg-white px-3 py-2 text-sm text-gray-700">
+      Find candidates with experience in Angular and Node.js, and tell me why each one is a good fit.
+    </blockquote>
+  </section>
+
   <app-resume-upload />
   <router-outlet />
 </main>
